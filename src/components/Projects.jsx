@@ -2,58 +2,55 @@ import { Sparkles } from 'lucide-react'
 import { projects } from '../data'
 import { colors, Reveal, SectionHeading } from './ui'
 
-const W = 400
-const H = 300
-const PAD = 20
-const ROW_H = 40
-const GAP_X = 16
+const GAP = 12 // px between boxes in a row (matches gap-3)
+
+// Horizontal centre of box i in a row of n boxes, as a CSS length.
+const centre = (i, n) => `calc((100% - ${GAP * (n - 1)}px) / ${n} * ${i + 0.5} + ${GAP * i}px)`
+
+function Connector({ top, bottom }) {
+  const lines = []
+  for (let i = 0; i < top; i++) {
+    lines.push(<span key={`t${i}`} className="absolute top-0 h-1/2 w-px bg-gray-600" style={{ left: centre(i, top) }} />)
+  }
+  for (let i = 0; i < bottom; i++) {
+    lines.push(<span key={`b${i}`} className="absolute bottom-0 h-1/2 w-px bg-gray-600" style={{ left: centre(i, bottom) }} />)
+  }
+  const widest = Math.max(top, bottom)
+  if (widest > 1) {
+    lines.push(
+      <span
+        key="h"
+        className="absolute top-1/2 h-px bg-gray-600"
+        style={{ left: centre(0, widest), right: `calc(100% - ${centre(widest - 1, widest)})` }}
+      />,
+    )
+  }
+  return <div className="relative h-5 md:h-6" aria-hidden="true">{lines}</div>
+}
 
 function Diagram({ rows, title }) {
-  const spacing = (H - PAD * 2 - rows.length * ROW_H) / (rows.length - 1)
-  const laid = rows.map((row, r) => {
-    const y = PAD + r * (ROW_H + spacing)
-    const w = (W - PAD * 2 - GAP_X * (row.length - 1)) / row.length
-    return row.map((node, i) => ({ ...node, x: PAD + i * (w + GAP_X), y, w }))
-  })
-
-  const lines = []
-  for (let r = 0; r < laid.length - 1; r++) {
-    const top = laid[r]
-    const bottom = laid[r + 1]
-    const y1 = top[0].y + ROW_H
-    const y2 = bottom[0].y
-    const mid = (y1 + y2) / 2
-    const centers = [...top, ...bottom].map((n) => n.x + n.w / 2)
-    top.forEach((n, i) => lines.push(<line key={`t${r}-${i}`} x1={n.x + n.w / 2} y1={y1} x2={n.x + n.w / 2} y2={mid} />))
-    bottom.forEach((n, i) => lines.push(<line key={`b${r}-${i}`} x1={n.x + n.w / 2} y1={mid} x2={n.x + n.w / 2} y2={y2} />))
-    if (Math.min(...centers) !== Math.max(...centers)) {
-      lines.push(<line key={`h${r}`} x1={Math.min(...centers)} y1={mid} x2={Math.max(...centers)} y2={mid} />)
-    }
-  }
-
   return (
-    <div className="bg-black/30 rounded-xl p-5 md:p-6 h-full flex flex-col">
+    <div className="bg-black/30 rounded-xl p-4 md:p-6 h-full flex flex-col">
       <h4 className="text-sm font-semibold text-gray-400 mb-4">{title}</h4>
-      <div className="aspect-[4/3] bg-black/50 rounded-lg p-3 md:p-4 flex-1">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full" role="img" aria-label={title}>
-          <g stroke="#4b5563" strokeWidth="1.5">{lines}</g>
-          {laid.flat().map((n) => (
-            <g key={`${n.label}-${n.x}-${n.y}`}>
-              <rect x={n.x} y={n.y} width={n.w} height={ROW_H} rx="6" fill={colors[n.color].fill} stroke={colors[n.color].stroke} strokeWidth="1.2" />
-              <text
-                x={n.x + n.w / 2}
-                y={n.y + ROW_H / 2}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill={colors[n.color].label}
-                fontSize="12"
-                fontFamily="Geist, sans-serif"
-              >
-                {n.label}
-              </text>
-            </g>
+      <div className="bg-black/50 rounded-lg px-3 py-6 md:px-6 md:py-8 flex-1 flex flex-col justify-center">
+        <div role="list" aria-label={title}>
+          {rows.map((row, r) => (
+            <div key={r} role="listitem">
+              {r > 0 && <Connector top={rows[r - 1].length} bottom={row.length} />}
+              <div className="flex gap-3">
+                {row.map((n) => (
+                  <div
+                    key={n.label}
+                    className="flex-1 min-w-0 rounded-md border px-2 py-2.5 md:py-3 text-center text-xs md:text-sm leading-snug"
+                    style={{ background: colors[n.color].fill, borderColor: colors[n.color].stroke, color: colors[n.color].label }}
+                  >
+                    {n.label}
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
-        </svg>
+        </div>
       </div>
     </div>
   )

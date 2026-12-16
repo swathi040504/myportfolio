@@ -63,8 +63,8 @@ export default function Experience() {
             <h3 className="text-sm font-semibold text-purple-400 mb-4">Certifications</h3>
             <ul className="space-y-2.5 text-sm text-gray-400">
               {certifications.map((c) => (
-                <li key={c} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-purple-500" />
+                <li key={c} className="flex items-start gap-2">
+                  <span className="mt-[7px] w-1.5 h-1.5 shrink-0 rounded-full bg-purple-500" />
                   {c}
                 </li>
               ))}
