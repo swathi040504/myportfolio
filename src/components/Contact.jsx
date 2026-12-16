@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileText, Mail, MapPin, Phone } from 'lucide-react'
+import { FileText, Mail, MapPin } from 'lucide-react'
 import { profile } from '../data'
 import { GithubIcon, LinkedinIcon, Reveal, SectionHeading } from './ui'
 
@@ -28,9 +28,6 @@ export default function Contact() {
         <Reveal className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-gray-400 mb-10">
           <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-white transition-colors">
             <Mail className="w-4 h-4" /> {profile.email}
-          </a>
-          <a href={`tel:${profile.phone.replace(/-/g, '')}`} className="inline-flex items-center gap-2 hover:text-white transition-colors">
-            <Phone className="w-4 h-4" /> {profile.phone}
           </a>
           <span className="inline-flex items-center gap-2">
             <MapPin className="w-4 h-4" /> {profile.location}

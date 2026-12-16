@@ -5,7 +5,6 @@ export const profile = {
   current: { role: 'Full Stack Developer', company: 'Homewala', note: 'Real Estate Technology' },
   location: 'Chennai, Tamil Nadu',
   email: 'swathisenthilvel04@gmail.com',
-  phone: '+91-8072452158',
   github: 'https://github.com/swathi040504',
   linkedin: 'https://www.linkedin.com/in/swathi-s-8abaa2348',
   resume: '/Swathi_S_Resume_Full_Stack_Developer.pdf',
