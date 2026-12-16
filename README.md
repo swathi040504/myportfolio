@@ -1,32 +1,30 @@
-# 💼 Personal Portfolio Website
+# Swathi S | Full Stack Developer Portfolio
 
-This is my **personal portfolio website**, built using **HTML** and **CSS**, with minimal **JavaScript**. It serves as a showcase of my skills, projects, and contact information.
+My personal portfolio website, showing my work as a Full Stack Developer at Homewala (Real Estate Technology): React.js, Laravel, PHP, MySQL and AWS.
 
-## 🌐 Live Demo
+## Tech Stack
 
-👉 [Visit My Portfolio](https://swathi0405.netlify.app/)  
+- React 19 + Vite
+- Tailwind CSS v4
+- lucide-react icons
 
----
+## Sections
 
-## 🧰 Technologies Used
+- Hero with skills overview
+- Experience, education and certifications
+- Four full stack projects with architecture diagrams
+- Contact form and resume download
 
-- ✅ HTML5  
-- 🎨 CSS3  
-- ✨ JavaScript (used minimally, if any)
+## Run Locally
 
----
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # production build in dist/
+npm run preview  # preview the production build
+```
 
-## 📂 Folder Structure
+## Editing Content
 
-portfolio/
-├── index.html
-├── about.html
-├── contact.html
-├── projects.html
-├── css/
-│ └── style.css
-├── js/
-│ └── script.js (optional/minimal)
-└── assets/
-├── images/
-└── icons/
+All text (profile, skills, experience, projects, education) lives in `src/data.js`.
+The resume PDF is in `public/`.
